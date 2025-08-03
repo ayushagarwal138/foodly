@@ -4,7 +4,9 @@ CREATE TABLE users (
     username VARCHAR(255) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL UNIQUE,
-    role VARCHAR(50) NOT NULL -- 'CUSTOMER', 'RESTAURANT', 'ADMIN'
+    role VARCHAR(50) NOT NULL, -- 'CUSTOMER', 'RESTAURANT', 'ADMIN'
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 -- RESTAURANTS: owned by a user with role 'RESTAURANT'
@@ -19,6 +21,8 @@ CREATE TABLE restaurants (
     is_active BOOLEAN DEFAULT TRUE,
     slug VARCHAR(255) UNIQUE,
     owner_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (owner_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
@@ -33,6 +37,8 @@ CREATE TABLE menu_items (
     quantity_available INTEGER,
     show_quantity BOOLEAN DEFAULT FALSE,
     restaurant_id BIGINT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE
 );
 
@@ -120,4 +126,51 @@ CREATE TABLE offers (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE SET NULL
-); 
+);
+
+-- CHAT MESSAGES: for customer support and order communication
+CREATE TABLE chat_messages (
+    id BIGSERIAL PRIMARY KEY,
+    order_id BIGINT,
+    customer_id BIGINT NOT NULL,
+    restaurant_id BIGINT NOT NULL,
+    sender VARCHAR(20) NOT NULL, -- 'customer' or 'restaurant'
+    message TEXT NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE SET NULL,
+    FOREIGN KEY (customer_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (restaurant_id) REFERENCES restaurants(id) ON DELETE CASCADE
+);
+
+-- Create indexes for better performance
+CREATE INDEX IF NOT EXISTS idx_users_username ON users(username);
+CREATE INDEX IF NOT EXISTS idx_users_email ON users(email);
+CREATE INDEX IF NOT EXISTS idx_users_role ON users(role);
+CREATE INDEX IF NOT EXISTS idx_restaurants_owner_id ON restaurants(owner_id);
+CREATE INDEX IF NOT EXISTS idx_restaurants_slug ON restaurants(slug);
+CREATE INDEX IF NOT EXISTS idx_restaurants_cuisine_type ON restaurants(cuisine_type);
+CREATE INDEX IF NOT EXISTS idx_menu_items_restaurant_id ON menu_items(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_menu_items_category ON menu_items(category);
+CREATE INDEX IF NOT EXISTS idx_menu_items_veg ON menu_items(veg);
+CREATE INDEX IF NOT EXISTS idx_orders_user_id ON orders(user_id);
+CREATE INDEX IF NOT EXISTS idx_orders_restaurant_id ON orders(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_orders_status ON orders(status);
+CREATE INDEX IF NOT EXISTS idx_orders_created_at ON orders(created_at);
+CREATE INDEX IF NOT EXISTS idx_order_items_order_id ON order_items(order_id);
+CREATE INDEX IF NOT EXISTS idx_order_items_menu_item_id ON order_items(menu_item_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_customer_id ON reviews(customer_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_restaurant_id ON reviews(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_menu_item_id ON reviews(menu_item_id);
+CREATE INDEX IF NOT EXISTS idx_reviews_rating ON reviews(rating);
+CREATE INDEX IF NOT EXISTS idx_wishlist_customer_id ON wishlist(customer_id);
+CREATE INDEX IF NOT EXISTS idx_wishlist_type ON wishlist(type);
+CREATE INDEX IF NOT EXISTS idx_cart_customer_id ON cart(customer_id);
+CREATE INDEX IF NOT EXISTS idx_cart_menu_item_id ON cart(menu_item_id);
+CREATE INDEX IF NOT EXISTS idx_offers_code ON offers(code);
+CREATE INDEX IF NOT EXISTS idx_offers_restaurant_id ON offers(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_offers_valid_until ON offers(valid_until);
+CREATE INDEX IF NOT EXISTS idx_offers_is_active ON offers(is_active);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_order_id ON chat_messages(order_id);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_customer_id ON chat_messages(customer_id);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_restaurant_id ON chat_messages(restaurant_id);
+CREATE INDEX IF NOT EXISTS idx_chat_messages_timestamp ON chat_messages(timestamp); 
