@@ -18,11 +18,11 @@ The architecture ensures data consistency using **ACID-compliant transactions** 
 ## 📸 Application Previews
 | Admin Dashboard | Restaurant Dashboard |
 |:---:|:---:|
-| <img src="https://drive.google.com/uc?id=1QYj-Au2320jvtfMimyWpQbmuZyqnTBKx" alt="Customer View" width="400"/> | <img src="https://drive.google.com/uc?export=view&id=1rdTgVAn49H2mS_a_ITmxvgSAIL5HVwrK" alt="Restaurant Dashboard" width="400"/> |
+| <img src="https://drive.google.com/uc?export=view&id=1l1VNtxV-pVdwhUVDhR3zOH6iD_1yB_v0" alt="Customer View" width="400"/> | <img src="https://drive.google.com/uc?export=view&id=1nwxDE_OitRXx5csnFknzRIDR1WlL8_yw" alt="Restaurant Dashboard" width="400"/> |
 
 | Customer Dashboard | Cart View |
 |:---:|:---:|
-| <img src="https://drive.google.com/uc?export=view&id=18gxkI9Ev--pWZ6ZijKzUK_fhEz6rgs2N" alt="Tracking" width="400"/> | <img src="https://drive.google.com/uc?export=view&id=1ribZSTf8ro59BeNjDvNZUxipPGS6O9HX" alt="Mobile View" width="400"/> |
+| <img src="https://drive.google.com/uc?export=view&id=1FC002GLi7IM3NRoF79w0hAFoFQOs6uLn" alt="Tracking" width="400"/> | <img src="https://drive.google.com/uc?export=view&id=1YnITCXxz5O2IfcI-CcmZITgsK3v4A3Xp" alt="Mobile View" width="400"/> |
 
 ---
 
