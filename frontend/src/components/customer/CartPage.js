@@ -251,7 +251,7 @@ export default function CartPage() {
       <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
         <div>
           <h2 className="section-title">Your Cart</h2>
-          <p className="section-subtitle">Review items, delivery details, and payment before placing your order.</p>
+          <p className="section-subtitle">Demo checkout saves the menu subtotal only. Use a sample address. Payment and delivery are simulated.</p>
         </div>
         <button 
           onClick={() => navigate('/customer')}
@@ -391,7 +391,7 @@ export default function CartPage() {
                   </button>
                 </div>
                 {couponApplied && (
-                  <div className="mt-2 text-sm text-accent-700">Coupon applied</div>
+                  <div className="mt-2 text-sm text-accent-700">Demo discount shown</div>
                 )}
               </div>
 
@@ -413,7 +413,7 @@ export default function CartPage() {
                 </div>
                 <div className="border-t pt-3">
                   <div className="flex justify-between text-lg font-bold text-neutral-950">
-                    <span>Total</span>
+                    <span>Preview total</span>
                     <span>₹{total.toFixed(2)}</span>
                   </div>
                 </div>
@@ -435,7 +435,7 @@ export default function CartPage() {
                     Placing Order...
                   </div>
                 ) : (
-                  `Place Order - ₹${total.toFixed(2)}`
+                  `Place demo order`
                 )}
               </button>
 

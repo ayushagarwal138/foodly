@@ -66,7 +66,7 @@ export default function LoginForm({ role: initialRole = "Customer" }) {
         return;
       }
       
-      // Store non-secret profile hints only. The real session lives in a secure HttpOnly cookie.
+      // Store non-secret profile hints only. The API sets an HttpOnly cookie for authentication.
       localStorage.setItem("userRole", data.role || role.toUpperCase());
       if (data.id) localStorage.setItem("userId", data.id);
       
@@ -150,7 +150,7 @@ export default function LoginForm({ role: initialRole = "Customer" }) {
               <div className="max-w-lg">
                 <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-sm font-medium text-white/90 backdrop-blur">
                   <FiMapPin className="h-4 w-4" />
-                  Local restaurants near you
+                  Food ordering demo
                 </p>
                 <h1 className="text-5xl font-extrabold leading-tight tracking-normal">
                   Your next meal should feel effortless.
@@ -161,10 +161,10 @@ export default function LoginForm({ role: initialRole = "Customer" }) {
               </div>
 
               <div className="grid grid-cols-3 gap-3">
-                {["Live orders", "Fast checkout", "Secure login"].map((item) => (
+                {[["Customers", "Place orders"], ["Restaurants", "Manage menus"], ["Admins", "Review activity"]].map(([item, description]) => (
                   <div key={item} className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur">
                     <p className="text-sm font-semibold">{item}</p>
-                    <p className="mt-1 text-xs text-white/65">Production ready</p>
+                    <p className="mt-1 text-xs text-white/65">{description}</p>
                   </div>
                 ))}
               </div>
@@ -177,7 +177,7 @@ export default function LoginForm({ role: initialRole = "Customer" }) {
                 <div className="flex items-center gap-3">
                   <img src="/logo.jpeg" alt="Foodly" className="h-10 w-28 rounded-md bg-white object-contain" />
                   <div>
-                    <p className="text-xs text-neutral-500">Food delivery platform</p>
+                    <p className="text-xs text-neutral-500">Food ordering demo</p>
                   </div>
                 </div>
               </div>
@@ -308,7 +308,7 @@ export default function LoginForm({ role: initialRole = "Customer" }) {
 
               <div className="mt-6 flex items-center gap-3 rounded-md border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-600">
                 <FiClock className="h-4 w-4 text-primary-600" />
-                <span>Secure cookie login. No browser token storage for your session.</span>
+                <span>Foodly uses an HttpOnly cookie to keep you signed in.</span>
               </div>
 
             {/* Footer */}

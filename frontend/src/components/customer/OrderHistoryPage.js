@@ -30,7 +30,7 @@ export default function OrderHistoryPage() {
   useEffect(() => {
     fetchOrders();
     
-    // Set up real-time updates - refresh orders every 30 seconds
+    // Poll order history every 30 seconds
     const interval = setInterval(() => fetchOrders({ silent: true }), 30000);
     
     return () => clearInterval(interval);

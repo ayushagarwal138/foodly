@@ -1,5 +1,5 @@
 // API Test Utility for Foodly Application
-// This file helps verify that all API endpoints are working correctly
+// Manual diagnostics for selected endpoints. Results depend on the current role and data.
 
 import { api, publicApi, API_ENDPOINTS, isAuthenticated, getUserRole, getUserId } from '../config/api';
 

@@ -124,10 +124,10 @@ export default function DashboardMain() {
           <div className="flex min-h-[340px] flex-col justify-center">
             <div className="mb-5 inline-flex w-fit items-center gap-2 rounded-md border border-white/15 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white backdrop-blur">
               <FiClock className="h-4 w-4 text-primary-300" />
-              Delivery from trusted kitchens near you
+              Foodly ordering demo
             </div>
             <h1 className="max-w-2xl text-3xl font-extrabold leading-tight text-white md:text-4xl lg:text-5xl">
-              Fresh meals, fast delivery, zero confusion.
+              What would you like to order?
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-white/78">
               Explore restaurants, compare offers, and place your next order with a cleaner Foodly experience.
@@ -188,19 +188,19 @@ export default function DashboardMain() {
                 {
                   image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=400&q=80",
                   title: "50% OFF",
-                  description: "On your first order above ₹299",
+                  description: "Sample offer for new customers",
                   color: "primary"
                 },
                 {
                   image: "/offers/free-delivery.png",
                   title: "Free Delivery",
-                  description: "On all orders above ₹199",
+                  description: "Sample delivery offer",
                   color: "accent"
                 },
                 {
                   image: "/offers/cashback.png",
                   title: "20% Cashback",
-                  description: "With Foodly Wallet",
+                  description: "Sample cashback offer",
                   color: "primary"
                 }
               ].map((offer, idx) => (

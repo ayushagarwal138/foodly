@@ -187,7 +187,7 @@ export default function SignupForm() {
               </div>
 
               <div className="grid gap-3">
-                {["Mobile-ready checkout", "Restaurant onboarding", "Secure credentials"].map((item) => (
+                {["Mobile-ready checkout", "Restaurant onboarding", "Password login"].map((item) => (
                   <div key={item} className="rounded-md border border-white/15 bg-white/10 p-3 backdrop-blur">
                     <p className="text-sm font-semibold">{item}</p>
                   </div>
@@ -215,7 +215,7 @@ export default function SignupForm() {
                 Create account
               </h1>
               <p className="mt-2 text-sm leading-6 text-neutral-600">
-                Join Foodly as a {formData.role.toLowerCase()} with a secure production-ready account.
+                Create a {formData.role.toLowerCase()} account to try the Foodly demo.
               </p>
             </div>
 

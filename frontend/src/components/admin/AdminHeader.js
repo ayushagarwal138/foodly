@@ -140,7 +140,7 @@ export default function AdminHeader({ setSidebarOpen, sidebarOpen }) {
               <div className="absolute right-0 z-50 mt-2 w-80 overflow-hidden rounded-md border border-neutral-200 bg-white shadow-lg">
                 <div className="border-b border-neutral-100 p-4">
                   <div className="flex items-center justify-between">
-                    <h3 className="font-semibold text-neutral-900">Notifications</h3>
+                    <h3 className="font-semibold text-neutral-900">Sample notifications</h3>
                     <button
                       onClick={clearNotifications}
                       className="text-sm font-medium text-primary-600 hover:text-primary-700"

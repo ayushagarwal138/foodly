@@ -32,7 +32,7 @@ export default function CustomerSettings() {
     <div className="app-page-narrow">
       <div className="mb-6">
         <h2 className="section-title">Settings</h2>
-        <p className="section-subtitle">Control notifications, privacy, and account-level actions.</p>
+        <p className="section-subtitle">Preview notification and privacy options. Changes apply only to this screen.</p>
       </div>
       <div className="flex flex-col gap-6">
         {/* Notification Preferences */}
@@ -56,7 +56,7 @@ export default function CustomerSettings() {
             <ToggleRow
               icon={FiBell}
               title="Push Notifications"
-              description="Allow app-style alerts for live order changes."
+              description="Preview the order alert preference."
               checked={pushNotif}
               onChange={setPushNotif}
             />

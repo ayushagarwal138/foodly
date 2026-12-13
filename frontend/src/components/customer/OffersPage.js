@@ -12,7 +12,7 @@ function getOfferImage(offer) {
   return offerImageByType[offer.type] || offer.image || offer.imageUrl;
 }
 
-// Sample offers data - in a real app, this would come from an API
+// Historical sample offers shown when the offers request fails. The dates are expired.
 const sampleOffers = [
   {
     id: 1,
@@ -181,9 +181,9 @@ export default function OffersPage() {
     <div className="app-page">
       <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
         <div>
-          <h1 className="section-title">Exclusive Offers</h1>
+          <h1 className="section-title">Offer previews</h1>
           <p className="section-subtitle max-w-2xl">
-            Browse active deals, copy coupon codes, and apply them when you check out.
+            These offers are for demonstration. Checkout previews a fixed discount and saves the menu subtotal.
           </p>
         </div>
         <button
@@ -299,12 +299,12 @@ export default function OffersPage() {
       )}
 
       <div className="surface-panel mt-10">
-        <h3 className="mb-5 text-xl font-bold text-neutral-950">How to use offers</h3>
+        <h3 className="mb-5 text-xl font-bold text-neutral-950">Try a coupon preview</h3>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
           {[
             ["1", "Copy Code", "Copy the coupon code from any available offer."],
             ["2", "Place Order", "Browse restaurants and add items to your cart."],
-            ["3", "Apply and Save", "Paste the code at checkout to receive the discount."]
+            ["3", "Preview discount", "Enter a code to preview 10% off up to ₹50. This does not change the saved order."]
           ].map(([step, title, text]) => (
             <div key={step} className="rounded-md border border-neutral-200 bg-neutral-50 p-4">
               <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-md bg-neutral-950 text-sm font-bold text-white">

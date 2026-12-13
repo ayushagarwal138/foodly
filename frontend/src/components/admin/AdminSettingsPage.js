@@ -24,7 +24,7 @@ export default function AdminSettingsPage() {
   const handleSaveSettings = async () => {
     try {
       // In a real app, this would save to backend
-      setToast({ message: "Settings saved successfully!", type: "success" });
+      setToast({ message: "Demo settings apply to this screen only.", type: "success" });
     } catch (error) {
       setToast({ message: "Failed to save settings", type: "error" });
     }
@@ -34,7 +34,7 @@ export default function AdminSettingsPage() {
     <div className="p-6">
       <div className="mb-8">
         <h1 className="text-3xl font-bold text-gray-800 mb-2">System Settings</h1>
-        <p className="text-gray-600">Configure platform settings and preferences</p>
+        <p className="text-gray-600">Preview settings here. Changes reset when you leave this screen.</p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
