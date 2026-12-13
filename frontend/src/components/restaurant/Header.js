@@ -18,12 +18,12 @@ export default function Header({ setCurrent }) {
   };
 
   useEffect(() => {
-    const restaurantId = localStorage.getItem("restaurantId");
+    const ownerId = localStorage.getItem("userId");
     const userRole = localStorage.getItem("userRole");
     
-    if (restaurantId && userRole && userRole.toUpperCase() === "RESTAURANT") {
+    if (ownerId && userRole && userRole.toUpperCase() === "RESTAURANT") {
       // Use the centralized API configuration
-      api.get(API_ENDPOINTS.RESTAURANTS + `/${restaurantId}`)
+      api.get(API_ENDPOINTS.RESTAURANT_BY_OWNER(ownerId))
         .then(profile => {
           if (profile && profile.name) {
             setRestaurantName(profile.name);

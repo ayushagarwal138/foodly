@@ -62,6 +62,21 @@ class DatabaseSecurityHardeningTests {
     private OrderRepository orderRepository;
 
     @Test
+    void publicRestaurantResponsesOmitOwnerAccountDetails() {
+        Restaurant cafe = saveRestaurant("cafe_owner", "owner@example.test", "Corner Cafe");
+        User owner = cafe.getOwner();
+
+        assertThat(restaurantController.getAllRestaurants()).allSatisfy(row ->
+            assertThat(row).doesNotContainKeys("owner", "email"));
+        assertThat(restaurantController.getRestaurantById(cafe.getId(), null))
+            .containsEntry("name", "Corner Cafe").doesNotContainKeys("owner", "email");
+        assertThat(restaurantController.getRestaurantBySlug(cafe.getSlug()).getBody())
+            .isEqualTo(restaurantController.getRestaurantById(cafe.getId(), null));
+        assertThat(restaurantController.getRestaurantByOwnerId(owner.getId(), principal(owner)))
+            .containsKey("owner");
+    }
+
+    @Test
     void publicSignupCannotCreateAdmin() {
         SignupRequest request = new SignupRequest();
         request.setUsername("public_admin");
