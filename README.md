@@ -12,6 +12,18 @@ Foodly is a food ordering project with a React web app, a Spring Boot API and Po
 
 **Scope.** This is a demonstration of ordering and restaurant management. Screens poll the API for updates. There is no courier GPS, payment gateway or money transfer on refund. The cart can display a discount and delivery fee, but the API saves the menu subtotal. Stock checks run during checkout. Concurrent purchases of the last item remain an open issue.
 
+## Application previews
+
+These screenshots show an earlier demo. Some labels have changed since then. Select any image to see it at full size.
+
+| Admin dashboard | Restaurant dashboard |
+| :---: | :---: |
+| [![Admin dashboard with platform statistics and quick actions](docs/screenshots/admin-dashboard.png)](docs/screenshots/admin-dashboard.png) | [![Restaurant dashboard with sales and recent orders](docs/screenshots/restaurant-dashboard.png)](docs/screenshots/restaurant-dashboard.png) |
+
+| Customer dashboard | Cart |
+| :---: | :---: |
+| [![Customer dashboard with restaurant search and spending summary](docs/screenshots/customer-dashboard.png)](docs/screenshots/customer-dashboard.png) | [![Cart with item quantity, delivery address and order summary](docs/screenshots/cart.png)](docs/screenshots/cart.png) |
+
 ## Run locally
 
 Use JDK 21, Maven, Node.js with npm, OpenSSL and a running PostgreSQL instance. The local verification used PostgreSQL 16 and Node 24. The example assumes a shell with Unix syntax, a local database role allowed to create databases, and an unused database name.
