@@ -1,107 +1,55 @@
-# 🍕 Foodly - Full Stack Food Delivery Platform
+# Foodly
 
-![Java](https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=for-the-badge&logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+Foodly is a food ordering project with a React web app, a Spring Boot API and PostgreSQL. A customer orders from one restaurant, the owner updates the order, and both can discuss it in an order-specific chat. The app also includes an admin dashboard.
 
-> A production-ready food ordering system connecting customers with restaurants via a **real-time dashboard** and **smart inventory management**.
+[Technical guide](docs/GUIDE.md) · [API reference](docs/API.md) · [Database guide](database/README.md) · [Validation checklist](database/STAGING_VALIDATION.md)
 
-## 📖 Overview
-Foodly is a comprehensive full-stack solution designed to simulate a real-world food delivery ecosystem. It features role-based access for **Customers, Restaurant Owners, and Admins**, handling complex workflows like **concurrent order processing**, **real-time status updates**, and **live inventory tracking**.
+| Role | What you can explore |
+| --- | --- |
+| Customer | Browse restaurants and menus, save favourites, manage a cart, order, follow status, chat, review ordered items and view spending |
+| Restaurant | Edit a profile and menu, control availability and optional stock counts, update orders, respond to messages and view analytics |
+| Admin | Manage users, restaurants, orders, reviews and offers, and view platform summaries |
 
-The architecture ensures data consistency using **ACID-compliant transactions** in Spring Boot and delivers a seamless UX with **React 18's concurrent features**.
+**Scope.** This is a demonstration of ordering and restaurant management. Screens poll the API for updates. There is no courier GPS, payment gateway or money transfer on refund. The cart can display a discount and delivery fee, but the API saves the menu subtotal. Stock checks run during checkout. Concurrent purchases of the last item remain an open issue.
 
----
+## Run locally
 
-## 📸 Application Previews
-| Admin Dashboard | Restaurant Dashboard |
-|:---:|:---:|
-| <img src="https://drive.google.com/uc?export=view&id=1l1VNtxV-pVdwhUVDhR3zOH6iD_1yB_v0" alt="Customer View" width="400"/> | <img src="https://drive.google.com/uc?export=view&id=1nwxDE_OitRXx5csnFknzRIDR1WlL8_yw" alt="Restaurant Dashboard" width="400"/> |
+Use JDK 21, Maven, Node.js with npm, OpenSSL and a running PostgreSQL instance. The local verification used PostgreSQL 16 and Node 24. The example assumes a shell with Unix syntax, a local database role allowed to create databases, and an unused database name.
 
-| Customer Dashboard | Cart View |
-|:---:|:---:|
-| <img src="https://drive.google.com/uc?export=view&id=1FC002GLi7IM3NRoF79w0hAFoFQOs6uLn" alt="Tracking" width="400"/> | <img src="https://drive.google.com/uc?export=view&id=1YnITCXxz5O2IfcI-CcmZITgsK3v4A3Xp" alt="Mobile View" width="400"/> |
+From the repository root, create the database once and start the API. Replace the two credential values with those of the database owner.
 
----
-
-## 🏗️ Architecture & Tech Stack
-
-### Backend (Robust & Scalable)
-* **Framework:** Spring Boot 3.5 (Java 21)
-* **Database:** PostgreSQL (Production) / H2 (Test)
-* **Security:** Spring Security with **JWT** (Stateless Auth)
-* **ORM:** Hibernate/JPA for complex relationships
-* **Deployment:** Render (Dockerized Container)
-
-### Frontend (Interactive & Fast)
-* **Library:** React 18 (Hooks & Context API)
-* **Styling:** Tailwind CSS for rapid UI development
-* **Routing:** React Router v6
-* **State Management:** Context API + Custom Hooks
-
----
-
-## 🚀 Key Features
-
-### 👥 For Customers
-* **Smart Cart Logic:** Prevents adding items from multiple restaurants or out-of-stock items.
-* **Live Order Tracking:** Polling/Socket-based updates for "Preparing," "Out for Delivery," etc.
-* **Interactive Chat:** Direct support line to the restaurant owner.
-
-### 🏪 For Restaurant Owners
-* **Menu Engineering:** Toggle item availability instantly to manage kitchen load.
-* **Order Command Center:** Accept/Reject orders with a single click.
-* **Analytics Dashboard:** Track daily sales and customer ratings.
-
----
-
-## ⚡ Quick Start
-
-### Prerequisites
-* Java 21+ & Maven
-* Node.js 18+
-* PostgreSQL (Optional: Defaults to H2)
-
-### 1. Backend Setup
-```bash
+```sh
+createdb -h localhost -U YOUR_DB_USER foodly_local
 cd backend
-./mvnw clean package
-./mvnw spring-boot:run
-# Server starts at http://localhost:8080
+export DATABASE_URL=jdbc:postgresql://localhost:5432/foodly_local
+export DATABASE_USERNAME=YOUR_DB_USER
+export DATABASE_PASSWORD=YOUR_DB_PASSWORD
+export JWT_SECRET="$(openssl rand -base64 48)"
+export CORS_ALLOWED_ORIGINS=http://localhost:3000
+export JWT_COOKIE_SECURE=false JWT_COOKIE_SAME_SITE=Lax
+export GOOGLE_OAUTH_ENABLED=false
+export SPRING_AUTOCONFIGURE_EXCLUDE=org.springframework.boot.autoconfigure.security.oauth2.client.servlet.OAuth2ClientAutoConfiguration
+mvn clean package
+java -jar target/foodly-backend-1.0.0.jar
 ```
 
-### 2. Frontend Setup
-```bash
+The exclusion lets password login work locally without a Google client ID. The cookie overrides are for local HTTP only. Generating a new signing key invalidates previous tokens. Keep credentials out of Git. Flyway initializes the empty database. Check [health](http://localhost:8080/health) and [Swagger UI](http://localhost:8080/swagger-ui.html).
+
+In a second terminal from the repository root, run
+
+```sh
 cd frontend
-npm install
+npm ci
 npm start
-# App starts at http://localhost:3000
 ```
----
-## 📂 Project Structure
-```bash
-  Foodly/
-├── backend/                # Spring Boot Microservice
-│   ├── src/main/java/      # Domain Logic (Controllers, Services)
-│   ├── Dockerfile          # Production container config
-│   └── render.yaml         # CI/CD Pipeline for Render
-├── frontend/               # React SPA
-│   ├── src/components/     # Reusable UI Atoms
-│   ├── src/pages/          # Route Views
-│   └── netlify.toml        # CI/CD Pipeline for Netlify
-└── docker-compose.yml      # Local Dev Orchestration
-```
----
-## 🔒 Security & Performance
-* Input Validation: Strict DTO validation to prevent XSS/SQL Injection.
 
-* Role-Based Access Control (RBAC): Middleware checks to ensure Customers cannot access Restaurant APIs.
+Open [signup](http://localhost:3000/signup). Create a restaurant account and add an available menu item. Use a separate browser profile to register a customer, find the restaurant and order. Return to the owner window to update the status. The [technical guide](docs/GUIDE.md) includes admin setup, examples, limitations and troubleshooting.
 
-* Optimization: Lazy loading for React routes and indexed SQL queries for faster search.
----
-## 👨‍💻 Author
+## Development
 
-### Ayush Agarwal Java Full Stack Developer.
-[LinkedIn](https://www.linkedin.com/in/ayush-agarwal-50668927b/) | [Portfolio](https://portfolio-alpha-puce-1o6qxo19x8.vercel.app/)
+- [Backend](backend/src/main/java/com/example/demo) uses Spring Boot 3.5.3, Spring Security and Spring Data JPA. Run `mvn test` in `backend` for the H2 suite.
+- [Frontend](frontend/src) uses React 18, React Router 6, Tailwind CSS and Recharts. Run `npm run build` in `frontend` for a static build.
+- [Migrations](backend/src/main/resources/db/migration) define the database changes. Run the [PostgreSQL checks](database/STAGING_VALIDATION.md) separately.
+- [Compose](docker-compose.yml) and [Netlify settings](frontend/netlify.toml) are configuration examples. Review their environment and port assumptions before use.
+
+Created by Ayush Agarwal · [LinkedIn](https://www.linkedin.com/in/ayushagarwal5/) · [Portfolio](https://ayush-agarwal.vercel.app/)

@@ -87,3 +87,6 @@ WORKFLOW_ISSUES_AND_FIXES.md
 frontend/public/logo1.jpeg
 frontend/public/*backup*
 frontend/public/*.bak.*
+
+# Local study material
+/personal-notes/

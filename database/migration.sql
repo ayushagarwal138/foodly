@@ -1,6 +1,6 @@
 -- Foodly database bootstrap.
 -- Flyway migrations under backend/src/main/resources/db/migration are authoritative
--- for application-managed databases. This file mirrors the current schema for
+-- for application-managed databases. This file provides a separate bootstrap for
 -- Docker entrypoint initialization of brand-new local PostgreSQL volumes.
 
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";

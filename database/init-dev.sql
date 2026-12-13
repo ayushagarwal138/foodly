@@ -1,5 +1,5 @@
 -- Development Database Initialization
--- This script adds sample data for development and testing
+-- Legacy samples with expired 2024 offers and placeholder hashes. Prefer the opt-in Java seeders.
 
 -- Insert sample users
 INSERT INTO users (username, password, email, role) VALUES

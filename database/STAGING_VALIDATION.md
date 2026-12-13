@@ -1,76 +1,40 @@
-# Staging Validation Before Production
+# PostgreSQL validation and application checks
 
-Use this before deploying Foodly to production. The current release expects Flyway migrations through `V5__order_item_quantity_check.sql`.
+[Database guide](README.md) · [HTTP walkthrough](../docs/API.md)
 
-## 1. Create Or Select A Staging Database
+## Prepare a disposable environment
 
-Use a PostgreSQL database that is separate from production. Do not use your local `foody_staging` database for this step.
+Use an isolated PostgreSQL database and test identities. For an upgrade, restore a sanitised backup onto a separate host and record the existing Flyway versions before startup. Verify the target host and database. Keep a recoverable backup of the original data.
 
-The connection URL usually looks like:
+Start the backend using the [setup instructions](../README.md) with the test connection and the appropriate frontend origin. Retain secure cookies for HTTPS. Confirm that migration and Hibernate validation complete. For an empty database expect V1 through V5. A pre-existing baseline may have a baseline marker for V1.
 
-```bash
-postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=require
+## Check the data
+
+From the repository root, use a PostgreSQL connection URI for psql, without the JDBC prefix. Supply credentials through your local PostgreSQL client configuration.
+
+```sh
+export STAGING_DATABASE_URL='postgresql://YOUR_DB_USER@localhost:5432/foodly_local'
+psql "$STAGING_DATABASE_URL" -c 'SELECT current_database(), current_user'
+./database/validate-staging.sh
 ```
 
-For a local PostgreSQL database, omit `sslmode=require` if your local server does not support SSL.
+The wrapper checks for Flyway history, users, restaurants, menu items, orders, order items, wishlist and reviews. The SQL checks successful versions 3–5, duplicate owners, missing or duplicate slugs, duplicate wishlist entries and selected invalid prices, quantities and totals. Expect zero for every issue count and a successful exit. The temporary results table uses ON COMMIT DROP, so the file must run in a single transaction.
 
-## 2. Deploy Or Start Backend Against Staging
+A pass covers only these queries. Check cart, offers, support, ownership and UI behaviour separately. On failure inspect the issue names and affected IDs, correct the data or introduce a reviewed migration, then rerun on a fresh rehearsal copy.
 
-Set the staging backend environment variables, including:
+## Acceptance checklist
 
-```bash
-DATABASE_URL='jdbc:postgresql://HOST:5432/DB?sslmode=require'
-DATABASE_USERNAME='USER'
-DATABASE_PASSWORD='PASSWORD'
-SPRING_FLYWAY_ENABLED=true
-SPRING_JPA_HIBERNATE_DDL_AUTO=validate
-JWT_SECRET='a-long-secure-staging-secret'
-CORS_ALLOWED_ORIGINS='https://your-staging-frontend.example.com'
-```
+| Exercise | Expected observation |
+| --- | --- |
+| Sign up a restaurant and a customer in separate sessions | A slug is assigned and each session returns its own identity |
+| Add an available item with stock 5 at ₹120 | Customer menu shows the item |
+| Add two to cart, then place the order | Cart alone leaves stock at 5. Successful order returns New and ₹240. Stock becomes 3. Clear the cart separately. |
+| Request four more or mix restaurants in one order | Rejection without a new order or partial stock change |
+| Attempt access as an unrelated customer or owner using test records | No other party's private order or chat is returned |
+| Change status to Accepted | Customer receives an unread status notification. Marking it read removes it from unread results. |
+| Exchange messages and then set Delivered | History remains available. New messages receive 409. |
+| Submit one review, then try a duplicate or a dish outside the order | Only the eligible first review is saved |
+| Attempt to remove the referenced menu item | Deletion is blocked |
+| Inspect the demo admin dashboard | Compare listed orders and delivered revenue with stored data |
 
-Start the backend. Flyway must apply versions `1`, `2`, `3`, `4`, and `5`.
-
-## 3. Run The Database Gate
-
-From the project root:
-
-```bash
-cd /Users/ayushagarwal/Projects/foodly
-STAGING_DATABASE_URL='postgresql://USER:PASSWORD@HOST:5432/DB?sslmode=require' ./database/validate-staging.sh
-```
-
-The script fails if:
-
-- the database schema has not been created yet;
-- Flyway versions `3`, `4`, or `5` are missing or failed;
-- restaurant slugs are missing or duplicated;
-- restaurant ownership or wishlist uniqueness would violate constraints;
-- prices, totals, or quantities contain invalid values.
-
-## 4. Smoke Test Staging
-
-Manually test these flows on the staging frontend:
-
-- customer signup and login;
-- restaurant signup and login;
-- restaurant profile loads with a non-empty slug;
-- restaurant owner adds an available menu item;
-- customer opens the restaurant and sees the menu item;
-- customer adds to cart and places an order;
-- inventory decreases only after successful order placement;
-- restaurant owner updates order status;
-- support chat works for the same order only;
-- customer creates a review for an ordered item;
-- deleting a menu item used by orders or reviews is blocked.
-
-## 5. Production Release Rule
-
-Only move to production when:
-
-- `./database/validate-staging.sh` passes;
-- the staging smoke test passes;
-- `./mvnw -q test` passes in `backend`;
-- `npm run build` passes in `frontend`;
-- a production database backup has been taken.
-
-Then deploy the same backend build to production and let Flyway apply the same migrations.
+Run `mvn clean package` in backend and `npm ci` followed by `npm run build` in frontend. Record warnings, failing requests, migration versions and the revision tested. Exercise simultaneous last-item orders and duplicate checkout retries separately before relying on inventory guarantees. Do not infer production readiness from this checklist.
