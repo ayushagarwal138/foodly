@@ -12,7 +12,6 @@ export default function RatingsReviewsPage() {
     if (!silent) setError("");
     try {
       const data = await api.get(API_ENDPOINTS.MY_REVIEWS);
-      console.log("Received reviews:", data);
       const nextReviews = Array.isArray(data) ? data : [];
       setReviews(previous => keepPreviousIfSame(previous, nextReviews));
       if (!silent) setError("");

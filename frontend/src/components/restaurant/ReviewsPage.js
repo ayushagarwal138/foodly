@@ -11,9 +11,7 @@ export default function ReviewsPage() {
   const fetchReviews = async ({ silent = false } = {}) => {
     if (!silent) setError("");
     try {
-      console.log("Fetching reviews for restaurant:", restaurantId);
       const data = await api.get(API_ENDPOINTS.RESTAURANT_REVIEWS(restaurantId));
-      console.log("Fetched reviews:", data);
       const nextReviews = Array.isArray(data) ? data : [];
       setReviews(previous => keepPreviousIfSame(previous, nextReviews));
       if (!silent) setError("");

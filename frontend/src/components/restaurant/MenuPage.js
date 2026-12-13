@@ -31,7 +31,6 @@ export default function MenuPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.RESTAURANT_MENU(restaurantId));
-      console.log("Fetched menu:", data);
       setMenuItems(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching menu:", err);
@@ -48,7 +47,6 @@ export default function MenuPage() {
       };
       
       const data = await api.post(API_ENDPOINTS.RESTAURANT_MENU(restaurantId), itemData);
-      console.log("Added menu item:", data);
       setMenuItems(prev => [...prev, data]);
       setNewItem({ 
         name: "", 
@@ -69,11 +67,10 @@ export default function MenuPage() {
 
   const toggleAvailability = async (item) => {
     try {
-      const data = await api.patch(
+      await api.patch(
         API_ENDPOINTS.MENU_ITEM_AVAILABILITY(restaurantId, item.id),
         { isAvailable: !item.isAvailable }
       );
-      console.log("Updated availability:", data);
       setMenuItems(prev => prev.map(menuItem => 
         menuItem.id === item.id ? { ...menuItem, isAvailable: !menuItem.isAvailable } : menuItem
       ));
@@ -85,14 +82,13 @@ export default function MenuPage() {
 
   const updateQuantity = async (item, newQuantity) => {
     try {
-      const data = await api.patch(
+      await api.patch(
         API_ENDPOINTS.MENU_ITEM_AVAILABILITY(restaurantId, item.id),
         { 
           quantityAvailable: newQuantity,
           showQuantity: true
         }
       );
-      console.log("Updated quantity:", data);
       setMenuItems(prev => prev.map(menuItem => 
         menuItem.id === item.id ? { ...menuItem, quantityAvailable: newQuantity, showQuantity: true } : menuItem
       ));
@@ -104,11 +100,10 @@ export default function MenuPage() {
 
   const toggleVegStatus = async (item) => {
     try {
-      const data = await api.patch(
+      await api.patch(
         API_ENDPOINTS.MENU_ITEM_AVAILABILITY(restaurantId, item.id),
         { veg: !item.veg }
       );
-      console.log("Updated veg status:", data);
       setMenuItems(prev => prev.map(menuItem => 
         menuItem.id === item.id ? { ...menuItem, veg: !menuItem.veg } : menuItem
       ));
@@ -127,7 +122,6 @@ export default function MenuPage() {
       };
       
       const data = await api.put(API_ENDPOINTS.MENU_ITEM_UPDATE(restaurantId, editingItem.id), itemData);
-      console.log("Updated menu item:", data);
       setMenuItems(prev => prev.map(menuItem => 
         menuItem.id === editingItem.id ? data : menuItem
       ));
@@ -158,7 +152,6 @@ export default function MenuPage() {
       }
 
       await api.delete(API_ENDPOINTS.MENU_ITEM_DELETE(restaurantId, item.id));
-      console.log("Deleted menu item:", item.id);
       setMenuItems(prev => prev.filter(menuItem => menuItem.id !== item.id));
     } catch (err) {
       console.error("Error deleting menu item:", err);

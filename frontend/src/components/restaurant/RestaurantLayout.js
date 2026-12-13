@@ -35,7 +35,6 @@ function DashboardContent() {
   async function fetchOrders() {
     try {
       const data = await api.get(API_ENDPOINTS.RESTAURANT_ORDERS(restaurantId));
-      console.log("Fetched orders:", data);
       setOrders(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching orders:", err);
@@ -46,11 +45,9 @@ function DashboardContent() {
   async function fetchRestaurant() {
     try {
       const data = await api.get(API_ENDPOINTS.RESTAURANTS + `/${restaurantId}`);
-      console.log("Fetched restaurant:", data);
       setRestaurant(data);
     } catch (err) {
       console.error("Error fetching restaurant:", err);
-      console.log("Could not fetch restaurant details, continuing with orders only");
     }
   }
 

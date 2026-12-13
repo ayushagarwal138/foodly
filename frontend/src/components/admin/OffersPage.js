@@ -12,7 +12,6 @@ export default function OffersPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.ADMIN_OFFERS);
-      console.log("Fetched offers:", data);
       setOffers(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching offers:", err);
@@ -22,8 +21,7 @@ export default function OffersPage() {
 
   const toggleOffer = async (offer) => {
     try {
-      const data = await api.post(API_ENDPOINTS.OFFER_TOGGLE(offer.id));
-      console.log("Toggled offer:", data);
+      await api.post(API_ENDPOINTS.OFFER_TOGGLE(offer.id));
       setOffers(prev => prev.map(o => 
         o.id === offer.id ? { ...o, isActive: !o.isActive } : o
       ));
@@ -38,7 +36,6 @@ export default function OffersPage() {
     
     try {
       await api.delete(API_ENDPOINTS.OFFER_DELETE(offer.id));
-      console.log("Deleted offer:", offer.id);
       setOffers(prev => prev.filter(o => o.id !== offer.id));
     } catch (err) {
       console.error("Error deleting offer:", err);

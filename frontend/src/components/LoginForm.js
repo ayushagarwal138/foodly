@@ -97,9 +97,7 @@ export default function LoginForm({ role: initialRole = "Customer" }) {
         redirectPath = "/customer";
       }
       
-      console.log("Login successful, redirecting to:", redirectPath);
       setTimeout(() => {
-        console.log("Executing navigation to:", redirectPath);
         navigate(redirectPath);
       }, 500);
     } catch (err) {

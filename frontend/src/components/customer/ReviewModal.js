@@ -13,12 +13,6 @@ export default function ReviewModal({ isOpen, onClose, orderId, restaurantId, it
     setError("");
     
     try {
-      console.log("Submitting reviews with data:", {
-        orderId,
-        restaurantId,
-        items,
-        reviews
-      });
       
       // Submit each review
       for (const [menuItemId, review] of Object.entries(reviews)) {
@@ -31,9 +25,7 @@ export default function ReviewModal({ isOpen, onClose, orderId, restaurantId, it
             text: review.text
           };
           
-          console.log("Submitting review data:", reviewData);
-          const data = await api.post(API_ENDPOINTS.REVIEWS, reviewData);
-          console.log("Review submitted successfully:", data);
+          await api.post(API_ENDPOINTS.REVIEWS, reviewData);
         }
       }
       onClose();
@@ -47,7 +39,6 @@ export default function ReviewModal({ isOpen, onClose, orderId, restaurantId, it
 
   if (!isOpen) return null;
 
-  console.log("ReviewModal received items:", items);
 
   // Ensure items have the correct menu_item_id field
   const normalizedItems = items.map(item => ({
@@ -55,7 +46,6 @@ export default function ReviewModal({ isOpen, onClose, orderId, restaurantId, it
     menu_item_id: item.menu_item_id || item.menuItemId || item.id
   }));
   
-  console.log("ReviewModal normalized items:", normalizedItems);
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">

@@ -13,14 +13,11 @@ export default function SupportPage() {
 
   const fetchRestaurantId = useCallback(async () => {
     try {
-      console.log("Fetching restaurant ID for support page, user:", userId);
       const data = await api.get(API_ENDPOINTS.RESTAURANT_BY_OWNER(userId));
-      console.log("Fetched restaurant data for support:", data);
       if (data && data.id) {
         setRestaurantId(data.id);
-        console.log("Set restaurant ID for support to:", data.id);
       } else {
-        console.error("No restaurant ID found in response:", data);
+        console.error("No restaurant ID found in response");
         setError("Restaurant information not found");
       }
     } catch (err) {
@@ -31,14 +28,12 @@ export default function SupportPage() {
 
   const fetchMessages = useCallback(async ({ silent = false } = {}) => {
     if (!restaurantId) {
-      console.log("No restaurant ID available for fetching messages");
       return;
     }
     
     if (!silent) setError("");
     try {
       const data = await api.get(API_ENDPOINTS.SUPPORT_MESSAGES_BY_RESTAURANT(restaurantId));
-      console.log("Fetched support messages:", data);
       const nextMessages = Array.isArray(data) ? data : [];
       setMessages(previous => keepPreviousIfSame(previous, nextMessages));
       if (!silent) setError("");
@@ -60,7 +55,6 @@ export default function SupportPage() {
       };
       
       const data = await api.post(API_ENDPOINTS.SUPPORT_MESSAGES, messageData);
-      console.log("Sent support message:", data);
       setMessages(prev => [...prev, data]);
       setNewMessage("");
     } catch (err) {

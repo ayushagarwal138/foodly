@@ -20,7 +20,6 @@ export default function CustomerProfile() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.CUSTOMER_PROFILE(userId));
-      console.log("Fetched profile:", data);
       setProfile(data);
       setFormData(data);
     } catch (err) {

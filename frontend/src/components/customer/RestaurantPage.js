@@ -50,8 +50,6 @@ export default function RestaurantPage() {
   }, [slug]);
 
   function addToCart(item) {
-    // Debug: log info object to diagnose restaurantId issues
-    console.log("info object at addToCart:", info);
     // Defensive: ensure restaurantId is always set
     const menuItemId = item.id;
     const restaurantId = info && info.id ? info.id : null;
@@ -78,8 +76,6 @@ export default function RestaurantPage() {
           qty: 1,
           restaurantId: restaurantId // always a valid number
         }];
-    // Step 5: Log the updated cart items before sending to backend
-    console.log("Cart items to be sent:", updated);
     // Ensure all items have menu_item_id and restaurantId
     const sanitized = updated.map(i => ({
       ...i,

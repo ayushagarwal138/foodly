@@ -20,7 +20,6 @@ export default function ProfilePage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.RESTAURANTS + `/${restaurantId}`);
-      console.log("Fetched restaurant:", data);
       setRestaurant(data);
       setFormData(data);
     } catch (err) {

@@ -11,7 +11,6 @@ export default function OrdersPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.ADMIN_ORDERS);
-      console.log("Fetched orders:", data);
       setOrders(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching orders:", err);
@@ -23,8 +22,7 @@ export default function OrdersPage() {
     if (!window.confirm(`Are you sure you want to cancel order #${order.id}?`)) return;
     
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_ORDER_CANCEL(order.id));
-      console.log("Cancelled order:", data);
+      await api.post(API_ENDPOINTS.ADMIN_ORDER_CANCEL(order.id));
       setOrders(prev => prev.map(o => 
         o.id === order.id ? { ...o, status: "Cancelled" } : o
       ));
@@ -38,8 +36,7 @@ export default function OrdersPage() {
     if (!window.confirm(`Are you sure you want to refund order #${order.id}?`)) return;
     
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_ORDER_REFUND(order.id));
-      console.log("Refunded order:", data);
+      await api.post(API_ENDPOINTS.ADMIN_ORDER_REFUND(order.id));
       setOrders(prev => prev.map(o => 
         o.id === order.id ? { ...o, status: "Refunded" } : o
       ));
@@ -54,7 +51,6 @@ export default function OrdersPage() {
     
     try {
       await api.delete(API_ENDPOINTS.ADMIN_ORDER_DELETE(order.id));
-      console.log("Deleted order:", order.id);
       setOrders(prev => prev.filter(o => o.id !== order.id));
     } catch (err) {
       console.error("Error deleting order:", err);

@@ -16,7 +16,6 @@ export default function CustomerFavorites() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.CUSTOMER_FAVORITES(userId));
-      console.log("Fetched favorites:", data);
       setFavorites({
         restaurants: Array.isArray(data.restaurants) ? data.restaurants : [],
         dishes: Array.isArray(data.dishes) ? data.dishes : []

@@ -37,7 +37,6 @@ export default function OrderTrackingPage() {
     }
     try {
       const data = await api.get(API_ENDPOINTS.ORDER_BY_ID(orderId));
-      console.log("Fetched order data:", data);
       setOrder(previous => keepPreviousIfSame(previous, data));
       setCurrentStatus(data.status || "New");
       if (!silent) setError("");
@@ -50,21 +49,17 @@ export default function OrderTrackingPage() {
   }, [orderId]);
 
   const fetchChatMessages = async () => {
-    console.log("Attempting to fetch chat messages with:", { order, orderId, userId, restaurantId: order?.restaurantId });
     
     if (!order) {
-      console.log("Order not loaded yet");
       return;
     }
     
     if (!order.restaurantId) {
-      console.log("Restaurant ID missing from order:", order);
       return;
     }
     
     try {
       const data = await api.get(`${API_ENDPOINTS.SUPPORT_MESSAGES}?orderId=${orderId}&customerId=${userId}&restaurantId=${order.restaurantId}`);
-      console.log("Fetched chat messages:", data);
       const nextMessages = Array.isArray(data) ? data : [];
       setChatMessages(previous => keepPreviousIfSame(previous, nextMessages));
     } catch (err) {
@@ -91,7 +86,6 @@ export default function OrderTrackingPage() {
         message: newMessage
       };
       
-      console.log("Sending chat message:", messageData);
       const data = await api.post(API_ENDPOINTS.SUPPORT_MESSAGES, messageData);
       setChatMessages(prev => [...prev, data]);
       setNewMessage("");
@@ -104,7 +98,6 @@ export default function OrderTrackingPage() {
   };
 
   const openChatModal = async () => {
-    console.log("Opening chat modal with order:", order);
     if (!order || !order.restaurantId) {
       setError("Cannot open chat: Order information not complete");
       return;

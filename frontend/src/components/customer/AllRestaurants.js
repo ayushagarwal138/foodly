@@ -16,7 +16,6 @@ export default function AllRestaurants() {
     setError("");
     try {
       const data = await publicApi.get(API_ENDPOINTS.RESTAURANTS);
-      console.log("Fetched restaurants:", data);
       setRestaurants(data);
     } catch (err) {
       console.error("Error fetching restaurants:", err);

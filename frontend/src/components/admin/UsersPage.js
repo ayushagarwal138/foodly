@@ -11,7 +11,6 @@ export default function UsersPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.ADMIN_USERS);
-      console.log("Fetched users:", data);
       setUsers(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching users:", err);
@@ -21,8 +20,7 @@ export default function UsersPage() {
 
   const blockUser = async (user) => {
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_USER_BLOCK(user.id));
-      console.log("Blocked user:", data);
+      await api.post(API_ENDPOINTS.ADMIN_USER_BLOCK(user.id));
       setUsers(prev => prev.map(u => 
         u.id === user.id ? { ...u, isBlocked: true } : u
       ));
@@ -34,8 +32,7 @@ export default function UsersPage() {
 
   const unblockUser = async (user) => {
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_USER_UNBLOCK(user.id));
-      console.log("Unblocked user:", data);
+      await api.post(API_ENDPOINTS.ADMIN_USER_UNBLOCK(user.id));
       setUsers(prev => prev.map(u => 
         u.id === user.id ? { ...u, isBlocked: false } : u
       ));
@@ -50,7 +47,6 @@ export default function UsersPage() {
     
     try {
       await api.delete(API_ENDPOINTS.ADMIN_USER_DELETE(user.id));
-      console.log("Deleted user:", user.id);
       setUsers(prev => prev.filter(u => u.id !== user.id));
     } catch (err) {
       console.error("Error deleting user:", err);

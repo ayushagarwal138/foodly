@@ -11,7 +11,6 @@ export default function AnalyticsPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.RESTAURANT_ANALYTICS(restaurantId));
-      console.log("Fetched analytics:", data);
       setAnalytics(data);
     } catch (err) {
       console.error("Error fetching analytics:", err);

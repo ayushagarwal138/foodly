@@ -11,7 +11,6 @@ export default function RestaurantsPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.ADMIN_RESTAURANTS);
-      console.log("Fetched restaurants:", data);
       setRestaurants(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching restaurants:", err);
@@ -21,8 +20,7 @@ export default function RestaurantsPage() {
 
   const approveRestaurant = async (restaurant) => {
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_RESTAURANT_APPROVE(restaurant.id));
-      console.log("Approved restaurant:", data);
+      await api.post(API_ENDPOINTS.ADMIN_RESTAURANT_APPROVE(restaurant.id));
       setRestaurants(prev => prev.map(r => 
         r.id === restaurant.id ? { ...r, isApproved: true } : r
       ));
@@ -34,8 +32,7 @@ export default function RestaurantsPage() {
 
   const deactivateRestaurant = async (restaurant) => {
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_RESTAURANT_DEACTIVATE(restaurant.id));
-      console.log("Deactivated restaurant:", data);
+      await api.post(API_ENDPOINTS.ADMIN_RESTAURANT_DEACTIVATE(restaurant.id));
       setRestaurants(prev => prev.map(r => 
         r.id === restaurant.id ? { ...r, isActive: false } : r
       ));
@@ -50,7 +47,6 @@ export default function RestaurantsPage() {
     
     try {
       await api.delete(API_ENDPOINTS.ADMIN_RESTAURANT_DELETE(restaurant.id));
-      console.log("Deleted restaurant:", restaurant.id);
       setRestaurants(prev => prev.filter(r => r.id !== restaurant.id));
     } catch (err) {
       console.error("Error deleting restaurant:", err);

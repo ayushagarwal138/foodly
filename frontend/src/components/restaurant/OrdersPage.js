@@ -21,14 +21,11 @@ export default function OrdersPage() {
 
   const fetchRestaurantId = useCallback(async () => {
     try {
-      console.log("Fetching restaurant ID for user:", userId);
       const data = await api.get(API_ENDPOINTS.RESTAURANT_BY_OWNER(userId));
-      console.log("Fetched restaurant data:", data);
       if (data && data.id) {
         setRestaurantId(data.id);
-        console.log("Set restaurant ID to:", data.id);
       } else {
-        console.error("No restaurant ID found in response:", data);
+        console.error("No restaurant ID found in response");
         setError("Restaurant information not found");
       }
     } catch (err) {
@@ -39,15 +36,12 @@ export default function OrdersPage() {
 
   const fetchOrders = useCallback(async ({ silent = false } = {}) => {
     if (!restaurantId) {
-      console.log("No restaurant ID available, skipping order fetch");
       return;
     }
     
     if (!silent) setError("");
     try {
-      console.log("Fetching orders for restaurant ID:", restaurantId);
       const data = await api.get(API_ENDPOINTS.RESTAURANT_ORDERS(restaurantId));
-      console.log("Fetched orders:", data);
       const nextOrders = Array.isArray(data) ? data : [];
       setOrders(previous => keepPreviousIfSame(previous, nextOrders));
       if (!silent) setError("");
@@ -64,17 +58,9 @@ export default function OrdersPage() {
     }
     
     try {
-      console.log("=== Frontend Order Status Update Debug ===");
-      console.log("Order ID:", orderId);
-      console.log("New Status:", newStatus);
-      console.log("Restaurant ID:", restaurantId);
-      console.log("User ID:", userId);
       const requestData = { status: newStatus };
-      console.log("Request Data:", requestData);
       
-      console.log("Updating order status:", { orderId, newStatus, restaurantId });
-      const data = await api.put(API_ENDPOINTS.ORDER_STATUS(orderId), requestData);
-      console.log("Updated order status response:", data);
+      await api.put(API_ENDPOINTS.ORDER_STATUS(orderId), requestData);
       
       // Update the order in the local state immediately
       setOrders(prevOrders => 

@@ -3,7 +3,6 @@ import {
   BrowserRouter as Router,
   Routes,
   Route,
-  Link,
   Navigate
 } from "react-router-dom";
 import LoginForm from "./components/LoginForm";
@@ -13,23 +12,6 @@ import RestaurantLayout from "./components/restaurant/RestaurantLayout";
 import AdminLayout from "./components/admin/AdminLayout";
 import { CartProvider } from "./components/customer/CartContext";
 import { AuthProvider, RequireRole } from "./features/auth/AuthContext";
-
-function UserPage() {
-  return <div>User Page</div>;
-}
-function RestaurantPage() {
-  return <div>Restaurant Page</div>;
-}
-function AdminPage() {
-  return <div>Admin Page</div>;
-}
-
-function LoginPage() {
-  return <div>Login Page (form coming soon)</div>;
-}
-function SignupPage() {
-  return <div>Signup Page (form coming soon)</div>;
-}
 
 function App() {
   return (

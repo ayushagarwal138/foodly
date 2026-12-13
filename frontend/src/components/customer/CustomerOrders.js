@@ -70,7 +70,6 @@ export default function CustomerOrders() {
     if (!silent) setError("");
     try {
       const data = await api.get(API_ENDPOINTS.MY_ORDERS);
-      console.log("Fetched orders:", data);
       const nextOrders = Array.isArray(data) ? data : [];
       setOrders(previous => keepPreviousIfSame(previous, nextOrders));
       if (!silent) setError("");
@@ -110,7 +109,6 @@ export default function CustomerOrders() {
       !localStorage.getItem(`reviewed_order_${o.id}`)
     );
     if (justDelivered) {
-      console.log("Found delivered order for review:", justDelivered);
       setReviewOrder(justDelivered);
     }
   }, [orders]);

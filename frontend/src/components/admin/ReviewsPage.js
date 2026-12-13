@@ -11,7 +11,6 @@ export default function ReviewsPage() {
     setError("");
     try {
       const data = await api.get(API_ENDPOINTS.ADMIN_REVIEWS);
-      console.log("Fetched reviews:", data);
       setReviews(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching reviews:", err);
@@ -21,8 +20,7 @@ export default function ReviewsPage() {
 
   const flagReview = async (review) => {
     try {
-      const data = await api.post(API_ENDPOINTS.ADMIN_REVIEW_FLAG(review.id));
-      console.log("Flagged review:", data);
+      await api.post(API_ENDPOINTS.ADMIN_REVIEW_FLAG(review.id));
       setReviews(prev => prev.map(r => 
         r.id === review.id ? { ...r, isFlagged: true } : r
       ));
@@ -37,7 +35,6 @@ export default function ReviewsPage() {
     
     try {
       await api.delete(API_ENDPOINTS.ADMIN_REVIEW_DELETE(review.id));
-      console.log("Deleted review:", review.id);
       setReviews(prev => prev.filter(r => r.id !== review.id));
     } catch (err) {
       console.error("Error deleting review:", err);

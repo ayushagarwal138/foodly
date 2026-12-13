@@ -11,7 +11,6 @@ export default function RestaurantDashboard() {
   async function fetchOrders() {
     try {
       const data = await api.get(API_ENDPOINTS.RESTAURANT_ORDERS(restaurantId));
-      console.log("Fetched orders:", data);
       setOrders(Array.isArray(data) ? data : []);
     } catch (err) {
       console.error("Error fetching orders:", err);
@@ -23,12 +22,10 @@ export default function RestaurantDashboard() {
     try {
       // Use the simpler endpoint that doesn't require authentication
       const data = await api.get(API_ENDPOINTS.RESTAURANTS + `/${restaurantId}`);
-      console.log("Fetched restaurant:", data);
       setRestaurant(data);
     } catch (err) {
       console.error("Error fetching restaurant:", err);
       // Don't set error for restaurant fetch, just log it
-      console.log("Could not fetch restaurant details, continuing with orders only");
     }
   }
 
