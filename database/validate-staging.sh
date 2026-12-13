@@ -44,8 +44,9 @@ if [[ -n "${missing_tables}" ]]; then
 fi
 
 psql "${STAGING_DATABASE_URL}" \
+  --single-transaction \
   --set=ON_ERROR_STOP=1 \
   --file="${CHECK_SQL}"
 
 echo ""
-echo "Staging database validation passed. It is ready for production rehearsal."
+echo "Foodly database checks passed."
